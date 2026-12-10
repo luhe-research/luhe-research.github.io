@@ -72,6 +72,10 @@ figure svg.mbfig{display:block;width:100%;height:auto;border:1px solid var(--lin
 figure.narrow img{max-width:520px;margin:0 auto}
 figcaption{font-size:14px;color:var(--ink2);line-height:1.6;margin-top:10px}
 figcaption b{color:var(--ink)}
+.bib{position:relative;border:1px solid var(--line);border-radius:10px;background:var(--soft2)}
+.bib pre{margin:0;padding:18px 20px;overflow-x:auto;font:13.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink)}
+.bib .copy{position:absolute;top:10px;right:10px;font:500 13px/1 var(--sans);padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:#FFFFFF;color:var(--ink2);cursor:pointer}
+.bib .copy:hover{color:var(--accent);border-color:var(--accent)}
 .tablebox{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin-top:22px}
 table{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
 th,td{padding:6px 9px;text-align:center}
@@ -105,7 +109,7 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:40px 0 36px}
 <body>
 <div class="wrap" id="top">
 
-<nav class="toc"><a class="brand" href="#top"><img src="img/seal.png" alt=""><span class="badge">MariBench</span></a><div class="links"><a href="#background">Background</a><a href="#motivation">Motivation</a><a href="#contributions">Contributions</a><a href="#results">Results</a><a href="#conclusion">Conclusion</a></div></nav>
+<nav class="toc"><a class="brand" href="#top"><img src="img/seal.png" alt=""><span class="badge">MariBench</span></a><div class="links"><a href="#background">Background</a><a href="#motivation">Motivation</a><a href="#contributions">Contributions</a><a href="#results">Results</a><a href="#conclusion">Conclusion</a><a href="#citation">Citation</a></div></nav>
 
 <header>
   <div class="venue">AAAI-27</div>
@@ -1774,9 +1778,35 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:40px 0 36px}
   <div class="lead"><p>Across 17 models from nine providers, grounding is near ceiling for most of them, yet judgment accuracy stays at <strong>45% to 62%</strong>. The dominant failure is over-escalation, a refusal of the calm answer the evidence supports. Greater capability does not fix it.</p></div>
 </section>
 
+<section id="citation">
+  <h2>Citation</h2>
+  <div class="bib"><button type="button" class="copy" aria-label="Copy BibTeX">Copy</button><pre id="bibtex">@misc{lu2026maribench,
+  title         = {MariBench: Benchmarking LLM Agents for Maritime Operational Judgment over Raw AIS Data},
+  author        = {He Lu and Zhiren Gong and Fuyao Zhang and Tianbing Xia and Yufan Huang and Wei Yang Bryan Lim and Ran Yan},
+  year          = {2026},
+  eprint        = {2612.12986},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  url           = {https://arxiv.org/abs/2612.12986}
+}</pre></div>
+</section>
+
 <footer>&copy; 2026 He Lu</footer>
 
 </div>
+<script>
+/* Copy the BibTeX entry to the clipboard. */
+(function () {
+  var b = document.querySelector('.bib .copy'), p = document.getElementById('bibtex');
+  if (!b || !p || !navigator.clipboard) return;
+  b.addEventListener('click', function () {
+    navigator.clipboard.writeText(p.textContent).then(function () {
+      b.textContent = 'Copied';
+      setTimeout(function () { b.textContent = 'Copy'; }, 1500);
+    });
+  });
+})();
+</script>
 <script>
 /* Figure 1 starts paused. The ring plays once it is almost fully on screen,
    the bar chart once its plot area is fully on screen. */
